@@ -52,3 +52,17 @@ print("Duplicate rows:", df.duplicated().sum())
 df = df.drop_duplicates()
 
 print("Shape after removing duplicates:", df.shape)
+
+#Exercise 6: Describe 
+print(df.describe().to_string())
+
+#The maximum quantity_sold is 9999, while the median is only 3
+#The exercise says that 9999 is set as a placeholder and not a real order quantity
+#Drop those rows because they will inflate the sales total 
+df = df[df["quantity_sold"] !=9999]
+
+#The minimum revneue is -3,268 and that would be flagged as unusual 
+#The negative revnues show customer returns, so we keep them to account 
+#for the money refunded to customers.
+
+print("Shape after removing placeholder quantities:", df.shape)
