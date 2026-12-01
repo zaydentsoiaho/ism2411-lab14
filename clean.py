@@ -1,3 +1,17 @@
+#Self Assesment 
+
+#1. Filling missing values feels the most ambiguous to me because
+# the mean may not match the actual value. I would want to know why 
+# the data is missing and whether the original records are available. 
+
+#2. My comments explain why I filled missing quantities, dropped
+#missing essential identifiers, and removed duplicates and placeholders.
+# The comments also explain why we should keep the negative revenue to account for returns.
+
+#3. I was surprised that negative revenue could be a valid thing to keep.
+# it represents customer returns, so removing it would overstate sales. 
+
+
 import pandas as pd 
 
 #Exercise 1: Inspect the Data
@@ -10,7 +24,7 @@ print(df.isnull().sum())
 #Exercise 1 Observations
 #1. The Order ID has 31 missing values so some orders have no identifier
 #2. Unit price has dtype str but it should be a float for the calculations.
-#3. Quantity sold has 94 missing values which is almsot 2% of the rows.
+#3. Quantity sold has 94 missing values which is almost 2% of the rows.
 
 #Exercise 2: Standard column names
 df.columns = df.columns.str.lower().str.replace(" ","_")
@@ -61,8 +75,23 @@ print(df.describe().to_string())
 #Drop those rows because they will inflate the sales total 
 df = df[df["quantity_sold"] !=9999]
 
-#The minimum revneue is -3,268 and that would be flagged as unusual 
-#The negative revnues show customer returns, so we keep them to account 
+#The minimum revenue is -3,268 and that would be flagged as unusual 
+#The negative revenues show customer returns, so we keep them to account 
 #for the money refunded to customers.
 
 print("Shape after removing placeholder quantities:", df.shape)
+
+
+#Exercise 7: Save
+
+df.to_csv("data/clean_sales.csv", index=False)
+
+#CSV files don't preserve the datatime types. 
+reloaded = pd.read_csv("data/clean_sales.csv")
+reloaded.info()
+
+#Parse the data to restore the datetimes type for Lab 15.
+reloaded = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+reloaded.info()
+
+print("Final shape:", reloaded.shape)
